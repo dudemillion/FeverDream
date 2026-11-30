@@ -43,7 +43,7 @@ public class Scene implements Comparable<Scene> {
     }
 
     public void doChoice(Choice choice) {
-        choice.doWhateverWhenItsImplemented();
+        System.out.println(choice.getResult());
     }
 
     public void playScene(Scanner input) {
