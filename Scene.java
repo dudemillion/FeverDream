@@ -1,0 +1,64 @@
+import java.util.Scanner;
+public class Scene {
+    private String description;
+    private Choice[] choices;
+    private int sceneID;
+
+    public Scene(String description, Choice[] choices, int sceneID) {
+        this.description = description;
+        this.choices = choices;
+        this.sceneID = sceneID;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public Choice[] getChoices() {
+        return choices;
+    }
+
+    public int getSceneID() {
+        return sceneID;
+    }
+
+    public void setDescription(String description) {
+        if (!description.isEmpty()) {
+            this.description = description;
+        } else {
+            System.out.println("Description cannot be empty.");
+        }
+    }
+
+    public void setChoices(Choice[] choices) {
+        if (!(choices.length == 0)) {
+            this.choices = choices;
+        } else {
+            System.out.println("Choices cannot be empty.");
+        }
+    }
+
+    public void setSceneID(int sceneID) {
+        this.sceneID = sceneID;
+    }
+
+    public static void doChoice(Choice choice) {
+        choice.doWhateverWhenItsImplemented();
+    }
+
+    public void playScene(Scanner input) {
+        System.out.println(this.getDescription());
+        for (int i = 1; i<this.getChoices().length-1; i++) {
+            System.out.println("[" + i + "] " + this.getChoices()[i]);
+        }
+        while (true) {
+            int choice = Helpers.tryChoice(input);
+            if (choice >= 1 && choice < this.getChoices().length) {
+                doChoice(getChoices()[choice]);
+                break;
+            } else {
+                System.out.println("Choice out of range of given choices.");
+            }
+        }  
+    }
+}
