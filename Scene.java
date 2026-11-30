@@ -42,14 +42,14 @@ public class Scene {
         this.sceneID = sceneID;
     }
 
-    public static void doChoice(Choice choice) {
+    public void doChoice(Choice choice) {
         choice.doWhateverWhenItsImplemented();
     }
 
     public void playScene(Scanner input) {
         System.out.println(this.getDescription());
         for (int i = 1; i<this.getChoices().length-1; i++) {
-            System.out.println("[" + i + "] " + this.getChoices()[i]);
+            System.out.println("[" + i + "] " + this.getChoices()[i].getName());
         }
         while (true) {
             int choice = Helpers.tryChoice(input);
