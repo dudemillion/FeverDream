@@ -1,5 +1,5 @@
 import java.util.Scanner;
-public class Scene {
+public class Scene implements Comparable<Scene> {
     private String description;
     private Choice[] choices;
     private int sceneID;
@@ -60,5 +60,16 @@ public class Scene {
                 System.out.println("Choice out of range of given choices.");
             }
         }  
+    }
+
+    @Override 
+    public int compareTo(Scene otherScene) {
+        if (this.sceneID < otherScene.sceneID) {
+            return -1;
+        } else if (this.sceneID == otherScene.sceneID) {
+            return 0;
+        } else {
+            return 1;
+        }
     }
 }
