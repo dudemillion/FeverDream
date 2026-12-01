@@ -47,7 +47,7 @@ public class Scene implements Comparable<Scene> {
     }
 
     public void playScene(Scanner input) {
-        System.out.println(this.getDescription());
+        Helpers.typewrite(this.getDescription(), 50);
         for (int i = 0; i<this.getChoices().length; i++) {
             System.out.println("[" + (i+1) + "] " + this.getChoices()[i].getName());
         }

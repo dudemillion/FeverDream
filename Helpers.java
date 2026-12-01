@@ -12,4 +12,25 @@ public class Helpers {
             }
         }
     }
+    
+    public static void typewrite(String sentence, int speed) {
+        char[] sentenceArray = sentence.toCharArray();
+        try {
+            for (char letter : sentenceArray) {
+                if (letter == '.' || letter == '!' || letter == '?') {
+                    System.out.print(letter);
+                    Thread.sleep(speed+300);
+                } else if (letter == ',') {
+                    System.out.print(letter);
+                    Thread.sleep(speed+100);
+                } else {
+                    System.out.print(letter);
+                    Thread.sleep(speed);
+                }
+            }
+            System.out.println();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
 }
