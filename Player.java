@@ -37,7 +37,7 @@ public class Player {
         }
     }
 
-    public void Heal(int HP) {
+    public void heal(int HP) {
         if (HP <= 0) {
             System.out.println("Cannot heal 0 or negative health.");
         } else if ((this.getHP() + HP) > this.getMaxHP()) {

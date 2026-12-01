@@ -59,7 +59,7 @@ public class Scene implements Comparable<Scene> {
             } else {
                 System.out.println("Choice out of range of given choices.");
             }
-        }  
+        }
     }
 
     @Override 
