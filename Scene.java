@@ -10,6 +10,12 @@ public class Scene implements Comparable<Scene> {
         this.sceneID = sceneID;
     }
 
+    public Scene(String description, int sceneID) {
+        this.description = description;
+        this.choices = new Choice[0];
+        this.sceneID = sceneID;
+    }
+
     public String getDescription() {
         return description;
     }
@@ -31,11 +37,7 @@ public class Scene implements Comparable<Scene> {
     }
 
     public void setChoices(Choice[] choices) {
-        if (!(choices.length == 0)) {
-            this.choices = choices;
-        } else {
-            System.out.println("Choices cannot be empty.");
-        }
+        this.choices = choices;
     }
 
     public void setSceneID(int sceneID) {
@@ -52,6 +54,9 @@ public class Scene implements Comparable<Scene> {
             System.out.println("[" + (i+1) + "] " + this.getChoices()[i].getName());
         }
         while (true) {
+            if (this.getChoices().length == 0) {
+                break;
+            }
             int choice = Helpers.tryChoice(input);
             if (choice >= 1 && choice <= this.getChoices().length) {
                 doChoice(getChoices()[choice-1]);
