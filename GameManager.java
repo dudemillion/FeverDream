@@ -2,6 +2,20 @@ import java.util.Scanner;
 import java.util.ArrayList;
 public class GameManager {
     public void startGame(Scanner input) {
+        System.out.println("Welcome to Fever Dream by SINN! Would you like to load a game or start a new game?");
+        System.out.println("[1] Load Game");
+        System.out.println("[2] New Game");
+        while (true) {
+            int choice = Helpers.tryChoice(input);
+            if (choice == 1) {
+                // interface with savemanager for ts
+                break;
+            } else if (choice == 2) {
+                break;
+            } else {
+                System.out.println("Please enter a valid option.");
+            }
+        }
         ArrayList<Scene> scenes = new ArrayList<Scene>();
         ArrayList<Choice> choices = new ArrayList<Choice>();
         choices.add(new Choice("You jumped", "Jump", 2));
