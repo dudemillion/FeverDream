@@ -48,13 +48,13 @@ public class Scene implements Comparable<Scene> {
 
     public void playScene(Scanner input) {
         System.out.println(this.getDescription());
-        for (int i = 1; i<this.getChoices().length-1; i++) {
-            System.out.println("[" + i + "] " + this.getChoices()[i].getName());
+        for (int i = 0; i<this.getChoices().length; i++) {
+            System.out.println("[" + (i+1) + "] " + this.getChoices()[i].getName());
         }
         while (true) {
             int choice = Helpers.tryChoice(input);
-            if (choice >= 1 && choice < this.getChoices().length) {
-                doChoice(getChoices()[choice]);
+            if (choice >= 1 && choice <= this.getChoices().length) {
+                doChoice(getChoices()[choice-1]);
                 break;
             } else {
                 System.out.println("Choice out of range of given choices.");
