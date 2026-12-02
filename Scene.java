@@ -48,7 +48,7 @@ public class Scene implements Comparable<Scene> {
         System.out.println(choice.getResult());
     }
 
-    public void playScene(Scanner input) {
+    public void playScene(Scanner input, SaveManager saveManager) {
         Helpers.typewrite(this.getDescription(), 50);
         for (int i = 0; i<this.getChoices().length; i++) {
             System.out.println("[" + (i+1) + "] " + this.getChoices()[i].getName());
@@ -58,6 +58,12 @@ public class Scene implements Comparable<Scene> {
                 break;
             }
             int choice = Helpers.tryChoice(input);
+            if (choice == 9) {
+                System.out.println("Saving...");
+                saveManager.saveGame(this.sceneID);
+                System.out.println("Thank you for playing.");
+                System.exit(0);
+            }
             if (choice >= 1 && choice <= this.getChoices().length) {
                 doChoice(getChoices()[choice-1]);
                 break;

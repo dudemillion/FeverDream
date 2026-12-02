@@ -5,25 +5,77 @@ public class GameManager {
         System.out.println("Welcome to Fever Dream by SINN! Would you like to load a game or start a new game?");
         System.out.println("[1] Load Game");
         System.out.println("[2] New Game");
+        boolean inMenu = true;
+        SaveManager saveManager = new SaveManager();
+        ArrayList<Scene> scenes = new ArrayList<Scene>();
+        ArrayList<Choice> choicestest = new ArrayList<Choice>();
+        choicestest.add(new Choice("You jumped" , "Jump"));
+        choicestest.add(new Choice("You sat down", "Sit"));
+        scenes.add(new Scene("It was a dark night, not a star to be seen in the night sky. After a long day of school, you decided it was time to sleep. After all, you had school tomorrow.", 1));
+        scenes.add(new Scene("You slowly drifted off to a restless slumber, as you dreams came to you face-to-face...", new Choice[]{choicestest.get(0), choicestest.get(1)}, 2));
         while (true) {
             int choice = Helpers.tryChoice(input);
             if (choice == 1) {
-                // interface with savemanager for ts
-                break;
+                while (true) {
+                    System.out.println("Please enter your UserID, or enter an empty string to return.");
+                    String choice2 = input.next();
+                    if (choice2.isEmpty()) {
+                        break;
+                    } else {
+                        try {
+                            int loadedScene = saveManager.loadGame(choice2);
+                            System.out.println(loadedScene);
+                            for (Scene scene : scenes) {
+                                if (scene.getSceneID() == loadedScene) {
+                                    scene.playScene(input, saveManager);
+                                }
+                            }
+                            break;
+                        } catch (Exception e) {
+                            System.out.println("Try again.");
+                        }
+
+                    }
+                }
+                if (!inMenu) {
+                    break;
+                }
             } else if (choice == 2) {
+                while (true) {
+                    System.out.println("Enter an ID for the save.");
+                    String choice3 = input.next();
+                    if (choice3.isEmpty()) {
+                        System.out.println("Name cannot be empty.");
+                    } else {
+                        while (true) {
+                            System.out.println("You named the save " + choice3 + ". Is this okay? (1(Yes)/0(No))");
+                            int ans = Helpers.tryChoice(input);
+                            if (ans == 1) {
+                                inMenu = false;
+                                saveManager.setUserID(choice3);
+                                System.out.println("Saved User ID.");
+                                break;
+                            } else if (ans == 0) {
+                                inMenu = true;
+                                System.out.println("Going back...");
+                                break;
+                            } else {
+                                inMenu = true;
+                                System.out.println("Unrecognized number.");
+                            }
+                        }
+                        if (!inMenu) {
+                            break;
+                        }
+                    }
+                }
                 break;
             } else {
                 System.out.println("Please enter a valid option.");
             }
         }
-        ArrayList<Scene> scenes = new ArrayList<Scene>();
-        ArrayList<Choice> choices = new ArrayList<Choice>();
-        choices.add(new Choice("You jumped", "Jump"));
-        choices.add(new Choice("You sat", "Sit"));
-        scenes.add(new Scene("It was a dark night, not a star to be seen in the night sky. After a long day of school, you decided it was time to sleep. After all, you had school tomorrow.", 1));
-        scenes.add(new Scene("You slowly drifted off to a restless slumber, as you dreams came to you face-to-face...", 2));
         for (Scene scene : scenes) {
-            scene.playScene(input);
+            scene.playScene(input, saveManager);
         }
     }
 }
