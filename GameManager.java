@@ -32,7 +32,7 @@ public class GameManager {
                             }
                             break;
                         } catch (Exception e) {
-                            System.out.println("Try again.");
+                            System.out.println("Failed to load save: " + e.getMessage());
                         }
 
                     }
