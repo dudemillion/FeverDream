@@ -1,6 +1,21 @@
 import java.util.Scanner;
 import java.util.ArrayList;
 public class GameManager {
+
+    private int currentSceneID;
+
+    public GameManager() {
+        this.currentSceneID = 1;
+    }
+
+    public int getCurrentSceneID() {
+        return currentSceneID;
+    }
+
+    public void setCurrentSceneID(int currentSceneID) {
+        this.currentSceneID = currentSceneID;
+    }
+
     public void startGame(Scanner input) {
         boolean inMenu = true;
         SaveManager saveManager = new SaveManager();
