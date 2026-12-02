@@ -27,15 +27,11 @@ public class SaveManager {
         }
     }
 
-    public int loadGame(String userID) {
+    public int loadGame(String userID) throws IOException {
         Properties data = new Properties();
-        try (InputStream in = new FileInputStream("saves/" + userID + ".properties")) {
-            data.load(in);
-            System.out.println("Loaded save.");
-            return Integer.parseInt(data.getProperty("scene"));
-        } catch (IOException e) {
-            System.out.println("Failed to load game, error is " + e.getMessage());
-            return 1;
-        }
+        InputStream in = new FileInputStream("saves/" + userID + ".properties");
+        data.load(in);
+        System.out.println("Loaded save.");
+        return Integer.parseInt(data.getProperty("scene"));
     }
 }
