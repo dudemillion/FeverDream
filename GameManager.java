@@ -2,9 +2,6 @@ import java.util.Scanner;
 import java.util.ArrayList;
 public class GameManager {
     public void startGame(Scanner input) {
-        System.out.println("Welcome to Fever Dream by SINN! Would you like to load a game or start a new game?");
-        System.out.println("[1] Load Game");
-        System.out.println("[2] New Game");
         boolean inMenu = true;
         SaveManager saveManager = new SaveManager();
         ArrayList<Scene> scenes = new ArrayList<Scene>();
@@ -14,11 +11,15 @@ public class GameManager {
         scenes.add(new Scene("It was a dark night, not a star to be seen in the night sky. After a long day of school, you decided it was time to sleep. After all, you had school tomorrow.", 1));
         scenes.add(new Scene("You slowly drifted off to a restless slumber, as you dreams came to you face-to-face...", new Choice[]{choicestest.get(0), choicestest.get(1)}, 2));
         while (true) {
+            System.out.println("Welcome to Fever Dream by SINN! Would you like to load a game or start a new game?");
+            System.out.println("[1] Load Game");
+            System.out.println("[2] New Game");
             int choice = Helpers.tryChoice(input);
             if (choice == 1) {
                 while (true) {
+                    input.nextLine();
                     System.out.println("Please enter your UserID, or enter an empty string to return.");
-                    String choice2 = input.next();
+                    String choice2 = input.nextLine();
                     if (choice2.isEmpty()) {
                         break;
                     } else {
@@ -33,6 +34,7 @@ public class GameManager {
                             break;
                         } catch (Exception e) {
                             System.out.println("Failed to load save: " + e.getMessage());
+                            break;
                         }
 
                     }
