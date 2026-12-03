@@ -4,12 +4,14 @@ package Utils;
 import java.util.ArrayList;
 import java.util.Scanner;
 import Scenes.*;
+import Characters.Player;
 
 public class GameManager {
 
     private int currentSceneID;
     private ArrayList<Scene> scenes = new ArrayList<Scene>();
     private SaveManager saveManager = new SaveManager();
+    private Player player = new Player();
 
     public GameManager() {
         this.currentSceneID = 0;

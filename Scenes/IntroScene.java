@@ -10,6 +10,10 @@ public class IntroScene extends Scene{
 
     @Override
     public void playScene(GameManager gameManager, SaveManager saveManager){
-        Helpers.typewrite(super.getDescription(), 50);
+        int reg = 50;
+        int dialogue = 70;
+        Helpers.typewrite(super.getDescription(), reg);
+        System.out.print("??? (in an old, raspy voice):");
+        Helpers.typewrite(" \"Hey. Wake up. Wake up, I said!\"", dialogue);
     }
 }

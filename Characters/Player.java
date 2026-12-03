@@ -1,3 +1,4 @@
+package Characters;
 /**
  * The player. Stores their HP, name, and max HP.
  */
