@@ -28,6 +28,7 @@ public class SaveManager {
      * @param currentScene The scene the player is currently on.
      */
     public void saveGame(int currentScene) {
+        System.out.println("Thank you for playing. Saving...");
         Properties data = new Properties();
         data.setProperty("userID", userID);
         data.setProperty("scene", String.valueOf(currentScene));
@@ -38,6 +39,8 @@ public class SaveManager {
         File saveFile = new File("saves", userID + ".properties");
         try (FileOutputStream out = new FileOutputStream(saveFile)) {
             data.store(out, "Dream save");
+            System.out.println("Saved. Exiting...");
+            System.exit(0);
         } catch (IOException e) {
             System.out.println("Failed to save game, error is " + e.getMessage());
         }

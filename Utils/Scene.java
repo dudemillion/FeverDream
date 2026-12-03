@@ -34,7 +34,7 @@ public abstract class Scene /*implements Comparable<Scene>*/ {
     }
 
     //used to print what is in the scene and calls gameManager to change currentSceneID to the specified scene (this is how we move from scene to scene)
-    public abstract void playScene(GameManager gameManager);
+    public abstract void playScene(GameManager gameManager, SaveManager saveManager);
 
 /*
     public Scene(String description, Choice[] choices, int sceneID) {
