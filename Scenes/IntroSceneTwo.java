@@ -5,7 +5,7 @@ import Utils.*;
 public class IntroSceneTwo extends Scene{
     
     public IntroSceneTwo(){
-        super("You slowly drifted off to a restless slumber, as your dreams came to you face-to-face…", 0);
+        super("You slowly drifted off to a restless slumber, as your dreams came to you face-to-face…\n", 0);
     }
 
     @Override
