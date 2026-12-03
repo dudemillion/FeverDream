@@ -1,6 +1,7 @@
 package Scenes;
 
 import Utils.GameManager;
+import Utils.SaveManager;
 import Utils.Scene;
 
 public class PathOne extends Scene {
