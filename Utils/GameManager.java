@@ -2,7 +2,9 @@ package Utils;
 
 //import java.util.Scanner;
 import java.util.ArrayList;
-import Scenes.TestScene;
+import java.util.Scanner;
+
+import Scenes.IntroScene;
 import Scenes.TestSceneTwo;
 import Scenes.PathOne;
 import Scenes.PathTwo;
@@ -15,7 +17,7 @@ public class GameManager {
 
     public GameManager() {
         this.currentSceneID = 0;
-        scenes.add(new TestScene());
+        scenes.add(new IntroScene());
         scenes.add(new TestSceneTwo());
         //scenes.add(new PathOne());
         scenes.add(new PathTwo());
@@ -45,16 +47,8 @@ public class GameManager {
         }
     }
 
-/*
-    public void startGame(Scanner input) {
+    public void startSequence(Scanner input) {
         boolean inMenu = true;
-        SaveManager saveManager = new SaveManager();
-        ArrayList<Scene> scenes = new ArrayList<Scene>();
-        ArrayList<Choice> choicestest = new ArrayList<Choice>();
-        choicestest.add(new Choice("You jumped" , "Jump"));
-        choicestest.add(new Choice("You sat down", "Sit"));
-        scenes.add(new Scene("It was a dark night, not a star to be seen in the night sky. After a long day of school, you decided it was time to sleep. After all, you had school tomorrow.", 1));
-        scenes.add(new Scene("You slowly drifted off to a restless slumber, as you dreams came to you face-to-face...", new Choice[]{choicestest.get(0), choicestest.get(1)}, 2));
         while (true) {
             System.out.println("Welcome to Fever Dream by SINN! Would you like to load a game or start a new game?");
             System.out.println("[1] Load Game");
@@ -72,8 +66,10 @@ public class GameManager {
                             int loadedScene = saveManager.loadGame(choice2);
                             System.out.println(loadedScene);
                             for (Scene scene : scenes) {
-                                if (scene.getSceneID() == loadedScene) {
-                                    scene.playScene(input, saveManager);
+                                if (scene.getSceneId() == loadedScene) {
+                                    this.setCurrentSceneID(loadedScene);
+                                    displayScene();
+                                    inMenu = false;
                                 }
                             }
                             break;
@@ -122,6 +118,19 @@ public class GameManager {
                 System.out.println("Please enter a valid option.");
             }
         }
+    }
+
+/*
+    public void startGame(Scanner input) {
+        boolean inMenu = true;
+        SaveManager saveManager = new SaveManager();
+        ArrayList<Scene> scenes = new ArrayList<Scene>();
+        ArrayList<Choice> choicestest = new ArrayList<Choice>();
+        choicestest.add(new Choice("You jumped" , "Jump"));
+        choicestest.add(new Choice("You sat down", "Sit"));
+        scenes.add(new Scene("It was a dark night, not a star to be seen in the night sky. After a long day of school, you decided it was time to sleep. After all, you had school tomorrow.", 1));
+        scenes.add(new Scene("You slowly drifted off to a restless slumber, as you dreams came to you face-to-face...", new Choice[]{choicestest.get(0), choicestest.get(1)}, 2));
+
         for (Scene scene : scenes) {
             scene.playScene(input, saveManager);
         }
