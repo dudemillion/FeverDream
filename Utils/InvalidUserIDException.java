@@ -1,3 +1,4 @@
+package Utils;
 /**
  * Custom exception that catches an invalid user ID.
  */
