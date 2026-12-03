@@ -1,7 +1,7 @@
-import java.util.Scanner;
+import Utils.GameManager;
 public class Main {
     public static void main(String[] args) {
-        Scanner input = new Scanner(System.in);
-        new GameManager().startGame(input);
+      GameManager gameManager = new GameManager();
+      gameManager.displayScene();
     }
 }

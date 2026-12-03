@@ -1,0 +1,43 @@
+package Scenes;
+
+import java.util.Scanner;
+import Utils.Scene;
+import Utils.GameManager;
+
+public class TestScene extends Scene{
+    
+    public TestScene(){
+        super("test", 0);
+        super.addChoice("path 1");
+        super.addChoice("path 2");
+    }
+
+    @Override
+    public void playScene(GameManager gameManager){
+        Scanner input = new Scanner(System.in); 
+        System.out.println(super.getDescription());
+        for (String choice : super.getChoices()){
+            System.out.println(choice);
+        }
+        // just an example if you have a more efficient way please change it.
+        boolean reset = true;
+        while (reset) {
+            switch (input.nextInt()) {
+                case 1 -> {
+                    reset = false;
+                    gameManager.setCurrentSceneID(1);
+                    gameManager.displayScene();
+                }
+                case 2 -> {
+                    reset = false;
+                    gameManager.setCurrentSceneID(2);
+                    gameManager.displayScene();
+                }
+                default -> {
+                    System.out.println("Invalid input, please enter one of the availible options");
+                    input.reset();
+                }
+            }
+        }
+    }
+}

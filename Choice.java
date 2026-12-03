@@ -1,10 +1,14 @@
+// no longer needed
+/*
 public class Choice {
     private String result;
     private String name;
+    private int nextSceneID;
 
-    public Choice(String result, String name) {
+    public Choice(String result, String name, int nextSceneID) {
         this.result = result;
         this.name = name;
+        this.nextSceneID = nextSceneID;
     }
 
     public String getResult() {
@@ -13,6 +17,10 @@ public class Choice {
 
     public String getName() {
         return name;
+    }
+
+    public int getNextSceneID() {
+        return nextSceneID;
     }
 
     public void setResult(String result) {
@@ -31,3 +39,4 @@ public class Choice {
         }
     }
 }
+*/

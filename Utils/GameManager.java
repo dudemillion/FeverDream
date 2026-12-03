@@ -1,11 +1,22 @@
-import java.util.Scanner;
+package Utils;
+
+//import java.util.Scanner;
 import java.util.ArrayList;
+import Scenes.TestScene;
+import Scenes.PathOne;
+import Scenes.PathTwo;
+
 public class GameManager {
 
     private int currentSceneID;
+    private ArrayList<Scene> scenes = new ArrayList<Scene>();
+    //private SaveManager saveManager = new SaveManager();
 
     public GameManager() {
-        this.currentSceneID = 1;
+        this.currentSceneID = 0;
+        scenes.add(new TestScene());
+        scenes.add(new PathOne());
+        scenes.add(new PathTwo());
     }
 
     public int getCurrentSceneID() {
@@ -16,6 +27,22 @@ public class GameManager {
         this.currentSceneID = currentSceneID;
     }
 
+/*
+    public void setScenes(ArrayList<Scene> scenes) {
+        this.scenes = scenes;
+    }
+*/
+
+    public void displayScene(/*Scanner input*/) {
+        for (Scene scene : scenes) {
+            if (scene.getSceneId() == currentSceneID) {
+                scene.playScene(this/*input, saveManager*/);
+                return;
+            }
+        }
+    }
+
+/*
     public void startGame(Scanner input) {
         boolean inMenu = true;
         SaveManager saveManager = new SaveManager();
@@ -95,4 +122,5 @@ public class GameManager {
             scene.playScene(input, saveManager);
         }
     }
+    */
 }
