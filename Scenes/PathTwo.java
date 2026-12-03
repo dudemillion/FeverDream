@@ -1,8 +1,7 @@
 package Scenes;
 
-import java.util.Scanner;
-import Utils.Scene;
 import Utils.GameManager;
+import Utils.Scene;
 
 public class PathTwo extends Scene{
 
