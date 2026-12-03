@@ -1,9 +1,6 @@
 package Scenes;
 
-import Utils.Scene;
-import Utils.GameManager;
-import Utils.SaveManager;
-import Utils.Helpers;
+import Utils.*;
 
 public class IntroScene extends Scene{
     

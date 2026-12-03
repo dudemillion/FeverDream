@@ -1,9 +1,7 @@
 package Scenes;
 
+import Utils.*;
 import java.util.Scanner;
-import Utils.Scene;
-import Utils.GameManager;
-import Utils.SaveManager;
 
 public class ExampleSceneWithChoices extends Scene{
     
