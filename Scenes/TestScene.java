@@ -3,6 +3,7 @@ package Scenes;
 import java.util.Scanner;
 import Utils.Scene;
 import Utils.GameManager;
+import Utils.SaveManager;
 
 public class TestScene extends Scene{
     
@@ -13,7 +14,7 @@ public class TestScene extends Scene{
     }
 
     @Override
-    public void playScene(GameManager gameManager){
+    public void playScene(GameManager gameManager, SaveManager saveManager){
         Scanner input = new Scanner(System.in); 
         System.out.println(super.getDescription());
         for (String choice : super.getChoices()){
@@ -32,6 +33,9 @@ public class TestScene extends Scene{
                     reset = false;
                     gameManager.setCurrentSceneID(2);
                     gameManager.displayScene();
+                } case 9 -> {
+                    reset = false;
+                    saveManager.saveGame(gameManager.getCurrentSceneID());
                 }
                 default -> {
                     System.out.println("Invalid input, please enter one of the availible options");

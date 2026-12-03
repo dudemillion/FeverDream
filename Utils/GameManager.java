@@ -3,6 +3,7 @@ package Utils;
 //import java.util.Scanner;
 import java.util.ArrayList;
 import Scenes.TestScene;
+import Scenes.TestSceneTwo;
 import Scenes.PathOne;
 import Scenes.PathTwo;
 
@@ -10,12 +11,13 @@ public class GameManager {
 
     private int currentSceneID;
     private ArrayList<Scene> scenes = new ArrayList<Scene>();
-    //private SaveManager saveManager = new SaveManager();
+    private SaveManager saveManager = new SaveManager();
 
     public GameManager() {
         this.currentSceneID = 0;
         scenes.add(new TestScene());
-        scenes.add(new PathOne());
+        scenes.add(new TestSceneTwo());
+        //scenes.add(new PathOne());
         scenes.add(new PathTwo());
     }
 
@@ -33,10 +35,11 @@ public class GameManager {
     }
 */
 
-    public void displayScene(/*Scanner input*/) {
+    public void displayScene() {
         for (Scene scene : scenes) {
+            System.out.println("Checking " + scene.getSceneId() + " and " + currentSceneID);
             if (scene.getSceneId() == currentSceneID) {
-                scene.playScene(this/*input, saveManager*/);
+                scene.playScene(this, saveManager);
                 return;
             }
         }
@@ -98,6 +101,7 @@ public class GameManager {
                                 inMenu = false;
                                 saveManager.setUserID(choice3);
                                 System.out.println("Saved User ID.");
+                                displayScene();
                                 break;
                             } else if (ans == 0) {
                                 inMenu = true;
