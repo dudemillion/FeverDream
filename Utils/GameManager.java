@@ -4,10 +4,7 @@ package Utils;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-import Scenes.IntroScene;
-import Scenes.TestSceneTwo;
-import Scenes.PathOne;
-import Scenes.PathTwo;
+import Scenes.*;
 
 public class GameManager {
 
@@ -18,7 +15,7 @@ public class GameManager {
     public GameManager() {
         this.currentSceneID = 0;
         scenes.add(new IntroScene());
-        scenes.add(new TestSceneTwo());
+        scenes.add(new ExampleSceneWithChoices());
         //scenes.add(new PathOne());
         scenes.add(new PathTwo());
     }

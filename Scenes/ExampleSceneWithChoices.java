@@ -5,9 +5,9 @@ import Utils.Scene;
 import Utils.GameManager;
 import Utils.SaveManager;
 
-public class TestSceneTwo extends Scene{
+public class ExampleSceneWithChoices extends Scene{
     
-    public TestSceneTwo(){
+    public ExampleSceneWithChoices(){
         super("test Two", 1);
         super.addChoice("path 12");
         super.addChoice("path 22");
