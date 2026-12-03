@@ -1,6 +1,14 @@
 import java.util.Scanner;
 import java.util.InputMismatchException;
+/**
+ * Overall helpful functions that are used throughout the program.
+ */
 public class Helpers {
+    /**
+     * Gets the player's input and ensures that what the player enters is an integer.
+     * @param input The player's input
+     * @return The integer that is entered.
+     */
     public static int tryChoice(Scanner input) {
         while (true) {
             try {
@@ -13,6 +21,11 @@ public class Helpers {
         }
     }
     
+    /**
+     * Typewriter function. Prints each character of the given sentence in the given speed, and slows down at punctuation.
+     * @param sentence The sentence to print.
+     * @param speed How fast to type the sentence.
+     */
     public static void typewrite(String sentence, int speed) {
         char[] sentenceArray = sentence.toCharArray();
         try {
