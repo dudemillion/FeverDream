@@ -42,5 +42,6 @@ public class ExampleSceneWithChoices extends Scene{
                 }
             }
         }
+        input.close();
     }
 }

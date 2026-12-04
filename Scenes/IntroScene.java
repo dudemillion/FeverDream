@@ -1,6 +1,7 @@
 package Scenes;
 
 import Utils.*;
+import Characters.Player;
 import java.util.Scanner;
 
 public class IntroScene extends Scene{
@@ -10,7 +11,7 @@ public class IntroScene extends Scene{
     }
 
     @Override
-    public void playScene(GameManager gameManager, SaveManager saveManager){
+    public void playScene(GameManager gameManager, SaveManager saveManager, Player player){
         int reg = 50;
         int dialogue = 70;
         Helpers.typewrite(super.getDescription(), reg);
