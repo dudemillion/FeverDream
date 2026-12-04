@@ -16,9 +16,7 @@ public class GameManager {
     public GameManager() {
         this.currentSceneID = 0;
         scenes.add(new IntroScene());
-        scenes.add(new ExampleSceneWithChoices());
-        //scenes.add(new PathOne());
-        scenes.add(new PathTwo());
+        scenes.add(new DarkForestScene());
     }
 
     public int getCurrentSceneID() {
