@@ -1,15 +1,19 @@
 package Scenes;
 
-import Utils.*;
 import Characters.Player;
-public class PathOne extends Scene {
+import Utils.*;
 
-    public PathOne(){
-        super("path 1", 1);
+public class JadePalaceScene extends Scene{
+    
+    public JadePalaceScene(){
+        super("You open the Jade Palace doors, when an invisible force suddenly pushes you inside, closing the doors behind you.", 1);
     }
 
     @Override
     public void playScene(GameManager gameManager, SaveManager saveManager, Player player){
-        System.out.println(super.getDescription());
+        int reg = 50;
+        Helpers.typewrite(super.getDescription(), reg);
+        gameManager.setCurrentSceneID(3);
+        gameManager.displayScene();
     }
 }

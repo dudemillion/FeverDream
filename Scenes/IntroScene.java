@@ -1,7 +1,7 @@
 package Scenes;
 
-import Utils.*;
 import Characters.Player;
+import Utils.*;
 import java.util.Scanner;
 
 public class IntroScene extends Scene{
@@ -51,7 +51,7 @@ public class IntroScene extends Scene{
                     saveManager.saveGame(gameManager.getCurrentSceneID());
                 }
                 default -> {
-                    System.out.println("Invalid input, please enter one of the availible options");
+                    System.out.println("Oh, you think you're smart, huh? Trying to go a secret third route? Not on my watch. Make up your mind next time and choose left or right.");
                     input.reset();
                 }
             }

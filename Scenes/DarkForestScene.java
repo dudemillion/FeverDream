@@ -12,7 +12,6 @@ public class DarkForestScene extends Scene{
     @Override
     public void playScene(GameManager gameManager, SaveManager saveManager, Player player){
         int reg = 50;
-        int dialogue = 70;
         Helpers.typewrite(super.getDescription(), reg);
         gameManager.setCurrentSceneID(3);
         gameManager.displayScene();

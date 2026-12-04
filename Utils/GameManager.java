@@ -17,6 +17,7 @@ public class GameManager {
         this.currentSceneID = 0;
         scenes.add(new IntroScene());
         scenes.add(new DarkForestScene());
+        scenes.add(new JadePalaceScene());
     }
 
     public int getCurrentSceneID() {
