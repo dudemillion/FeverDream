@@ -33,5 +33,29 @@ public class IntroScene extends Scene{
         }
         Helpers.typewrite("Splinter Master: \"Hmmm... " + player.getName() + "... don't recall a " + player.getName() + ". Let me go check in the back to see if the ancient scrolls speak of a " + player.getName() + "...\"", dialogue);
         Helpers.typewrite("You watch as Splinter Master vanishes into the dark forest. For the first time since waking up, you finally have the opportunity to look around and appreciate your surroundings. To the left of you sits the dark forest. You watch a squirrel scramble up a tree, then promptly fall back down flat on its back, presumably dead. To the right of you stands a massive Jade Palace. A bird sits on the red railing, looking down on you.", reg);
+        Helpers.typewrite("After an hour of waiting, you realize that Splinter Master is not coming back. Which direction do you head? (1: Left (Dark Forest) | 2: Right (Jade Palace))", reg);
+        boolean reset = true;
+        while (reset) {
+            switch (input.nextInt()) {
+                case 1 -> {
+                    reset = false;
+                    gameManager.setCurrentSceneID(1);
+                    gameManager.displayScene();
+                }
+                case 2 -> {
+                    reset = false;
+                    gameManager.setCurrentSceneID(2);
+                    gameManager.displayScene();
+                } case 9 -> {
+                    reset = false;
+                    saveManager.saveGame(gameManager.getCurrentSceneID());
+                }
+                default -> {
+                    System.out.println("Invalid input, please enter one of the availible options");
+                    input.reset();
+                }
+            }
+        }
+        input.close();
     }
 }
