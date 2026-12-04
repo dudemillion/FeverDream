@@ -11,7 +11,7 @@ public class GameManager {
     private int currentSceneID;
     private ArrayList<Scene> scenes = new ArrayList<Scene>();
     private SaveManager saveManager = new SaveManager();
-    private Player player = new Player();
+    private Player player = new Player("No Name");
 
     public GameManager() {
         this.currentSceneID = 0;
@@ -28,12 +28,6 @@ public class GameManager {
     public void setCurrentSceneID(int currentSceneID) {
         this.currentSceneID = currentSceneID;
     }
-
-/*
-    public void setScenes(ArrayList<Scene> scenes) {
-        this.scenes = scenes;
-    }
-*/
 
     public void displayScene() {
         for (Scene scene : scenes) {

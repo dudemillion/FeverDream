@@ -15,5 +15,7 @@ public class IntroScene extends Scene{
         Helpers.typewrite(super.getDescription(), reg);
         System.out.print("??? (in an old, raspy voice):");
         Helpers.typewrite(" \"Hey. Wake up. Wake up, I said!\"", dialogue);
+        Helpers.typewrite("You blink as your vision comes back to you. Standing over you is an old rat, wearing a robe draping down to its feet and a Fu Manchu moustache covering his face. He almost looks like Master Splinter, except different enough to be legally distinguishable.", reg);
+        Helpers.typewrite("", dialogue);
     }
 }
