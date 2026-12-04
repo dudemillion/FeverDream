@@ -36,7 +36,7 @@ public class IntroScene extends Scene{
         Helpers.typewrite("After an hour of waiting, you realize that Splinter Master is not coming back. Which direction do you head? (1: Left (Dark Forest) | 2: Right (Jade Palace))", reg);
         boolean reset = true;
         while (reset) {
-            switch (input.nextInt()) {
+            switch (Helpers.tryChoice(input)) {
                 case 1 -> {
                     reset = false;
                     gameManager.setCurrentSceneID(1);
