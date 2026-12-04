@@ -1,7 +1,7 @@
 package Scenes;
 
 import Utils.*;
-
+import Characters.Player;
 public class PathTwo extends Scene{
 
     public PathTwo(){
@@ -9,7 +9,7 @@ public class PathTwo extends Scene{
     }
 
     @Override
-    public void playScene(GameManager gameManager, SaveManager saveManager){
+    public void playScene(GameManager gameManager, SaveManager saveManager, Player player){
         System.out.println(super.getDescription());
     }
 }

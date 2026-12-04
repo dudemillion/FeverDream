@@ -33,7 +33,7 @@ public class GameManager {
         for (Scene scene : scenes) {
             System.out.println("Checking " + scene.getSceneId() + " and " + currentSceneID);
             if (scene.getSceneId() == currentSceneID) {
-                scene.playScene(this, saveManager);
+                scene.playScene(this, saveManager, player);
                 return;
             }
         }

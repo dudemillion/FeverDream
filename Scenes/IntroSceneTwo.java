@@ -1,6 +1,7 @@
 package Scenes;
 
 import Utils.*;
+import Characters.Player;
 
 public class IntroSceneTwo extends Scene{
     
@@ -9,7 +10,7 @@ public class IntroSceneTwo extends Scene{
     }
 
     @Override
-    public void playScene(GameManager gameManager, SaveManager saveManager){
+    public void playScene(GameManager gameManager, SaveManager saveManager, Player player){
         Helpers.typewrite(super.getDescription(), 50);
     }
 }

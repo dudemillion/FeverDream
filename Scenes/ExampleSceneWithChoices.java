@@ -2,6 +2,7 @@ package Scenes;
 
 import Utils.*;
 import java.util.Scanner;
+import Characters.Player;
 
 public class ExampleSceneWithChoices extends Scene{
     
@@ -12,7 +13,7 @@ public class ExampleSceneWithChoices extends Scene{
     }
 
     @Override
-    public void playScene(GameManager gameManager, SaveManager saveManager){
+    public void playScene(GameManager gameManager, SaveManager saveManager, Player player){
         Scanner input = new Scanner(System.in); 
         System.out.println(super.getDescription());
         for (String choice : super.getChoices()){
