@@ -31,7 +31,6 @@ public class GameManager {
 
     public void displayScene() {
         for (Scene scene : scenes) {
-            System.out.println("Checking " + scene.getSceneId() + " and " + currentSceneID);
             if (scene.getSceneId() == currentSceneID) {
                 scene.playScene(this, saveManager, player);
                 return;

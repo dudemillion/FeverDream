@@ -1,7 +1,7 @@
 package Scenes;
 
-import Characters.Player;
 import Utils.*;
+import Characters.Player;
 import java.util.Scanner;
 
 public class IntroScene extends Scene{
@@ -15,13 +15,22 @@ public class IntroScene extends Scene{
         int reg = 50;
         int dialogue = 70;
         Helpers.typewrite(super.getDescription(), reg);
-        System.out.print("??? (in an old, raspy voice):");
-        Helpers.typewrite(" \"Hey. Wake up. Wake up, I said!\"", dialogue);
+        Helpers.typewrite("??? (in an old, raspy voice): \"Hey. Wake up. Wake up, I said!\"", dialogue);
         Helpers.typewrite("You blink as your vision comes back to you. Standing over you is an old rat, wearing a robe draping down to its feet and a Fu Manchu moustache covering his face. He almost looks like Master Splinter, except different enough to be legally distinguishable.", reg);
-        Helpers.typewrite("\"You're finally awake… took you long enough. What is your name? An old rat deserves to know after watching over you for the past 5 minutes…\"", dialogue);
-        Helpers.typewrite("[]Name: ", dialogue);
+        Helpers.typewrite("Splinter Master: \"You're finally awake... took you long enough. What is your name? An old rat deserves to know after watching over you for the past 5 minutes…\"", dialogue);
         Scanner input = new Scanner(System.in);
-        player.setName(input.next().trim());
-        
+        while (true) {
+            System.out.println("(They're asking for your name.)");
+            String name = input.next().trim();
+            System.out.println("(You're about to tell Splinter Master your name is " + name + ". Are you sure?) (1(Yes)/0(No))");
+            int ans = Helpers.tryChoice(input);
+            if (ans == 1) {
+                player.setName(name);
+                break;
+            } else if (!(ans == 0)) {
+                System.out.println("Invalid choice.");
+            }
+        }
+        Helpers.typewrite("Splinter Master: \"Hmmm... " + player.getName() + "... don’t recall a " + player.getName() + ". Let me go check in the back to see if the ancient scrolls speak of a " + player.getName() + "...\"", dialogue);
     }
 }
