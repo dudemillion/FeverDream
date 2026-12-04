@@ -1,7 +1,7 @@
 package Scenes;
 
-import Utils.*;
 import Characters.Player;
+import Utils.*;
 import java.util.Scanner;
 
 public class IntroScene extends Scene{
@@ -19,8 +19,9 @@ public class IntroScene extends Scene{
         Helpers.typewrite(" \"Hey. Wake up. Wake up, I said!\"", dialogue);
         Helpers.typewrite("You blink as your vision comes back to you. Standing over you is an old rat, wearing a robe draping down to its feet and a Fu Manchu moustache covering his face. He almost looks like Master Splinter, except different enough to be legally distinguishable.", reg);
         Helpers.typewrite("\"You're finally awake… took you long enough. What is your name? An old rat deserves to know after watching over you for the past 5 minutes…\"", dialogue);
+        Helpers.typewrite("[]Name: ", dialogue);
         Scanner input = new Scanner(System.in);
-        String name = input.next().trim();
+        player.setName(input.next().trim());
         
     }
 }
