@@ -31,6 +31,7 @@ public class IntroScene extends Scene{
                 System.out.println("Invalid choice.");
             }
         }
-        Helpers.typewrite("Splinter Master: \"Hmmm... " + player.getName() + "... don’t recall a " + player.getName() + ". Let me go check in the back to see if the ancient scrolls speak of a " + player.getName() + "...\"", dialogue);
+        Helpers.typewrite("Splinter Master: \"Hmmm... " + player.getName() + "... don't recall a " + player.getName() + ". Let me go check in the back to see if the ancient scrolls speak of a " + player.getName() + "...\"", dialogue);
+        Helpers.typewrite("You watch as Splinter Master vanishes into the dark forest. For the first time since waking up, you finally have the opportunity to look around and appreciate your surroundings. To the left of you sits the dark forest. You watch a squirrel scramble up a tree, then promptly fall back down flat on its back, presumably dead. To the right of you stands a massive Jade Palace. A bird sits on the red railing, looking down on you.", reg);
     }
 }
