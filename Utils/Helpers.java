@@ -21,7 +21,46 @@ public class Helpers {
             }
         }
     }
+
+    /**
+     * Gets the player's input and ensures that what the player enters is an integer.
+     * Adds a customEx argument to allow custom prints on exception.
+     * @param input The player's input
+     * @param customEx The custom string to print.
+     * @return The integer that is entered.
+     */
+    public static int tryChoice(Scanner input, String customEx) {
+        while (true) {
+            try {
+                int choice = input.nextInt();
+                return choice;
+            } catch (InputMismatchException e) {
+                System.out.println(customEx);
+                input.nextLine();
+            }
+        }
+    }
     
+    /**
+     * Gets the player's input and ensures that what the player enters is an integer.
+     * Adds a customEx argument to allow custom prints on exception, typewriting it.
+     * @param input The player's input
+     * @param customEx The custom string to print.
+     * @param speed The speed to typewrite at.
+     * @return The integer that is entered.
+     */
+    public static int tryChoice(Scanner input, String customEx, int speed) {
+        while (true) {
+            try {
+                int choice = input.nextInt();
+                return choice;
+            } catch (InputMismatchException e) {
+                typewrite(customEx, speed);
+                input.nextLine();
+            }
+        }
+    }
+
     /**
      * Typewriter function. Prints each character of the given sentence in the given speed, and slows down at punctuation.
      * @param sentence The sentence to print.
