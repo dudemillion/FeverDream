@@ -17,10 +17,13 @@ public class HomeDepotIntroScene extends Scene {
         Helpers.typewrite(getDescription(), reg);
         Helpers.typewrite("In front of you stands somebody that may possibly be worse. For your Twitter PR, at least. Kanye West.", reg);
         Helpers.typewrite("Kanye West: \"Alas! Another has fallen upon this depot of homes! Make quick pace, my friend; my concert cannot wait another minute! Swiftly, obtain me paper mache, and you shall be rewarded greatly!\" (1: Accept | 2: Decline)", dialogue);
-        Scanner input = new Scanner(System.in);
+        Scanner input = gameManager.getInput();
         while (true) {
             try {
                 int answerKanye = input.nextInt();
+                if (answerKanye == 9){
+                    saveManager.saveGame(gameManager.getCurrentSceneID());
+                }
                 if (answerKanye > 2 || answerKanye < 1) {
                     throw new Exception();
                 }
@@ -36,7 +39,6 @@ public class HomeDepotIntroScene extends Scene {
                 input.reset();
             }
         }
-        input.close();
         gameManager.setCurrentSceneID(4);
         gameManager.displayScene();
     }

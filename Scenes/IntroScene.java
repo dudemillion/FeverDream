@@ -18,7 +18,7 @@ public class IntroScene extends Scene{
         Helpers.typewrite("??? (in an old, raspy voice): \"Hey. Wake up. Wake up, I said!\"", dialogue);
         Helpers.typewrite("You blink as your vision comes back to you. Standing over you is an old rat, wearing a robe draping down to its feet and a Fu Manchu moustache covering his face. He almost looks like Master Splinter, except different enough to be legally distinguishable.", reg);
         Helpers.typewrite("Splinter Master: \"You're finally awake... took you long enough. What is your name? An old rat deserves to know after watching over you for the past 5 minutes…\"", dialogue);
-        Scanner input = new Scanner(System.in);
+        Scanner input = gameManager.getInput();
         while (true) {
             System.out.println("(They're asking for your name.)");
             String name = input.next().trim();
@@ -56,6 +56,5 @@ public class IntroScene extends Scene{
                 }
             }
         }
-        input.close();
     }
 }

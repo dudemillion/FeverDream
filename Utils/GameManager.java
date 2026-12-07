@@ -12,6 +12,7 @@ public class GameManager {
     private ArrayList<Scene> scenes = new ArrayList<Scene>();
     private SaveManager saveManager = new SaveManager();
     private Player player = new Player("No Name");
+    private Scanner input = new Scanner(System.in);
 
     public GameManager() {
         this.currentSceneID = 0;
@@ -20,10 +21,16 @@ public class GameManager {
         scenes.add(new JadePalaceScene());
         scenes.add(new HomeDepotIntroScene());
         scenes.add(new HomeDepotSceneTwo());
+        scenes.add(new EndCreditScene());
+        scenes.add(new McDonalds());
     }
 
     public int getCurrentSceneID() {
         return currentSceneID;
+    }
+
+    public Scanner getInput() {
+        return input;
     }
 
     public void setCurrentSceneID(int currentSceneID) {
@@ -43,7 +50,7 @@ public class GameManager {
         }
     }
 
-    public void startSequence(Scanner input) {
+    public void startSequence() {
         boolean inMenu = true;
         while (true) {
             System.out.println("Welcome to Fever Dream by SINN! Would you like to load a game or start a new game?");
