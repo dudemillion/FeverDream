@@ -4,12 +4,22 @@ import Utils.*;
 import Characters.Player;
 import java.util.Scanner;
 
+/**
+ * Hoshpital scene.
+ */
 public class Hoshpital extends Scene{
 
+    /**
+     * Sets the initial description of the scene.
+     */
     public Hoshpital(){
         super("You wake up in a hospital bed. As you look around, you see a sign over the door out of your hospital room labeled \"Hoshpital\". You climb out of bed feeling well rested, healing you 10 HP, but taxes and medical bills take 10 HP, so you effectively healed 0 HP", 6);
     }
 
+    /**    (non-Javadoc)
+     * Plays the scene.
+     * @see Utils.Scene#playScene(Utils.GameManager, Utils.SaveManager, Characters.Player)
+     */
     @Override
     public void playScene(GameManager gameManager, SaveManager saveManager, Player player){
         int dialogue = 70;

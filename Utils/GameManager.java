@@ -6,6 +6,9 @@ import java.util.Scanner;
 import Scenes.*;
 import Characters.Player;
 
+/**
+ * Handles the flow of the game.
+ */
 public class GameManager {
 
     private int currentSceneID;
@@ -14,6 +17,9 @@ public class GameManager {
     private Player player = new Player("No Name");
     private Scanner input = new Scanner(System.in);
 
+    /**
+     * Adds all the necessary scenes to the ArrayList and sets the scene to the first one.
+     */
     public GameManager() {
         this.currentSceneID = 0;
         scenes.add(new IntroScene());
@@ -25,22 +31,41 @@ public class GameManager {
         scenes.add(new McDonalds());
     }
 
+    /**
+     * Gets the current scene ID.
+     * @return The scene ID.
+     */
     public int getCurrentSceneID() {
         return currentSceneID;
     }
 
+    /**
+     * Gets the scanner.
+     * @return The scanner.
+     */
     public Scanner getInput() {
         return input;
     }
 
+    /**
+     * Sets the current scene ID to a new value.
+     * @param currentSceneID The new value.
+     */
     public void setCurrentSceneID(int currentSceneID) {
         this.currentSceneID = currentSceneID;
     }
 
+    /**
+     * Gets the player.
+     * @return The player.
+     */
     public Player getPlayer() {
         return player;
     }
 
+    /**
+     * Gets the current scene ID and plays the scene that has the same scene ID.
+     */
     public void displayScene() {
         for (Scene scene : scenes) {
             if (scene.getSceneId() == currentSceneID) {
@@ -50,6 +75,9 @@ public class GameManager {
         }
     }
 
+    /**
+     * The menu. Allows players to save or load a save. Otherwise, get a user ID to save later on, then start the game.
+     */
     public void startSequence() {
         boolean inMenu = true;
         while (true) {

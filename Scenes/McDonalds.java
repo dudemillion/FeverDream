@@ -2,12 +2,22 @@ package Scenes;
 
 import Characters.Player;
 import Utils.*;
+/**
+ * The McDonalds scene.
+ */
 public class McDonalds extends Scene {
 
+    /**
+     * Sets the initial description of the scene.
+     */
     public McDonalds(){
         super("You suddenly find yourself in your grandma’s old house.", 5);
     }
 
+    /**    (non-Javadoc)
+     * Plays the scene.
+     * @see Utils.Scene#playScene(Utils.GameManager, Utils.SaveManager, Characters.Player)
+     */
     @Override
     public void playScene(GameManager gameManager, SaveManager saveManager, Player player){
         int dialogue = 70;
