@@ -30,6 +30,10 @@ public class GameManager {
         this.currentSceneID = currentSceneID;
     }
 
+    public Player getPlayer() {
+        return player;
+    }
+
     public void displayScene() {
         for (Scene scene : scenes) {
             if (scene.getSceneId() == currentSceneID) {

@@ -6,7 +6,7 @@ import Utils.*;
 public class JadePalaceScene extends Scene{
     
     public JadePalaceScene(){
-        super("You open the Jade Palace doors, when an invisible force suddenly pushes you inside, closing the doors behind you.", 1);
+        super("You open the Jade Palace doors, when an invisible force suddenly pushes you inside, closing the doors behind you.", 2);
     }
 
     @Override
