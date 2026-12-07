@@ -14,6 +14,7 @@ public class HomeDepotIntroScene extends Scene {
     public void playScene(GameManager gameManager, SaveManager saveManager, Player player) {
         int reg = 50;
         int dialogue = 70;
+        Helpers.typewrite(getDescription(), reg);
         Helpers.typewrite("In front of you stands somebody that may possibly be worse. For your Twitter PR, at least. Kanye West.", reg);
         Helpers.typewrite("Kanye West: \"Alas! Another has fallen upon this depot of homes! Make quick pace, my friend; my concert cannot wait another minute! Swiftly, obtain me paper mache, and you shall be rewarded greatly!\" (1: Accept | 2: Decline)", dialogue);
         Scanner input = new Scanner(System.in);
@@ -32,7 +33,7 @@ public class HomeDepotIntroScene extends Scene {
                 }
             } catch (Exception e) {
                 Helpers.typewrite("Kanye West: \"What was that? Speak up! If you are quiet, then who shall hear your voice!\"", dialogue);
-                input.next();
+                input.reset();
             }
         }
         input.close();
