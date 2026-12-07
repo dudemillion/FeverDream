@@ -21,6 +21,10 @@ public class HomeDepotIntroScene extends Scene {
         while (true) {
             try {
                 int answerKanye = input.nextInt();
+                if (answerKanye == 9) {
+                    saveManager.saveGame(getSceneId());
+                    break;
+                }
                 if (answerKanye > 2 || answerKanye < 1) {
                     throw new Exception();
                 }
