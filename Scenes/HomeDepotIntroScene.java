@@ -36,5 +36,7 @@ public class HomeDepotIntroScene extends Scene {
             }
         }
         input.close();
+        gameManager.setCurrentSceneID(4);
+        gameManager.displayScene();
     }
 }
