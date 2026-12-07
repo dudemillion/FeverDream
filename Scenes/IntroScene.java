@@ -44,7 +44,8 @@ public class IntroScene extends Scene{
                 }
                 case 2 -> {
                     reset = false;
-                    gameManager.setCurrentSceneID(2);
+                    Helpers.typewrite("You open the Jade Palace doors, when an invisible force suddenly pushes you inside, closing the doors behind you.", reg);
+                    gameManager.setCurrentSceneID(3);
                     gameManager.displayScene();
                 } case 9 -> {
                     reset = false;

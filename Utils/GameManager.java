@@ -18,6 +18,8 @@ public class GameManager {
         scenes.add(new IntroScene());
         scenes.add(new DarkForestScene());
         scenes.add(new JadePalaceScene());
+        scenes.add(new HomeDepotIntroScene());
+        scenes.add(new HomeDepotSceneTwo());
     }
 
     public int getCurrentSceneID() {
