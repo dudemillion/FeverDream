@@ -2,9 +2,9 @@ package Scenes;
 
 import Utils.*;
 import Characters.Player;
-public class PathTwo extends Scene{
+public class Hoshpital extends Scene{
 
-    public PathTwo(){
+    public Hoshpital(){
         super("path 2", 2);
     }
 
