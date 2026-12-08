@@ -1,5 +1,11 @@
 package Characters;
 abstract class Enemy {
-    public abstract void attack();
+    public int hp;
+
+    public Enemy(int hp) {
+        this.hp = hp;
+    }
+
+    public abstract int attack();
 }
 // Unused.
