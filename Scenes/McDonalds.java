@@ -11,7 +11,7 @@ public class McDonalds extends Scene {
      * Sets the initial description of the scene.
      */
     public McDonalds(){
-        super("You suddenly find yourself in your grandma’s old house.", 5);
+        super("You suddenly find yourself in your grandma's old house.", 5);
     }
 
     /**    (non-Javadoc)

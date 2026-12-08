@@ -30,6 +30,7 @@ public class GameManager {
         scenes.add(new EndCreditScene());
         scenes.add(new McDonalds());
         scenes.add(new Hoshpital());
+        scenes.add(new WhiteCastleScene());
     }
 
     /**
