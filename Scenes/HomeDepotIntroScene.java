@@ -28,21 +28,22 @@ public class HomeDepotIntroScene extends Scene {
         Helpers.typewrite("In front of you stands somebody that may possibly be worse. For your Twitter PR, at least. Kanye West.", reg);
         Helpers.typewrite("Kanye West: \"Alas! Another has fallen upon this depot of homes! Make quick pace, my friend; my concert cannot wait another minute! Swiftly, obtain me paper mache, and you shall be rewarded greatly!\" (1: Accept | 2: Decline)", dialogue);
         Scanner input = gameManager.getInput();
-        while (true) {
+        boolean reset = true;
+        while (reset) {
             try {
                 int answerKanye = input.nextInt();
                 if (answerKanye == 9){
                     saveManager.saveGame(gameManager.getCurrentSceneID());
                 }
-                if (answerKanye > 2 || answerKanye < 1) {
+                else if (answerKanye > 2 || answerKanye < 1) {
                     throw new Exception();
                 }
-                if (answerKanye == 2) {
+                else if (answerKanye == 2) {
                     Helpers.typewrite("Kanye West stares at you for a minute, before another Kanye West appears from the aisles.", dialogue);
                     Helpers.typewrite("Kanye West: \"Alas! Another has fallen upon this depot of homes! Make quick pace, my friend; my concert cannot wait another minute! Swiftly, obtain me paper mache, and you shall be rewarded greatly!\" (1: Accept | 2: Decline)", dialogue);
                 }
                 else if (answerKanye == 1) {
-                    break;
+                    reset = false;
                 }
             } catch (Exception e) {
                 Helpers.typewrite("Kanye West: \"What was that? Speak up! If you are quiet, then who shall hear your voice!\"", dialogue);

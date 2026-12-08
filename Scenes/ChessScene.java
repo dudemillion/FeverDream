@@ -30,6 +30,8 @@ public class ChessScene extends Scene{
 
                 case 3 -> {Helpers.typewrite("Your opponent laughs as you make your move. You are ridiculed as a coward for doing such a move. You managed to grasp defeat from the jaws of victory. As you sulk away, you turn around to see paper confetti fall from the ceiling. You watch as it falls onto your opponent. The confetti starts cutting him, though, so maybe losing was the right choice.", reg); reset = false;}
 
+                case 9 -> {reset = false; saveManager.saveGame(gameManager.getCurrentSceneID());}
+
                 default -> {System.out.println("Please enter a valid answer."); input.reset();}
             }
         }

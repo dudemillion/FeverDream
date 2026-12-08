@@ -32,7 +32,7 @@ public class FinalBattleScene extends Scene{
         Scanner input = gameManager.getInput();
         boolean battleContinue = true;
         int playerDamageDealt;
-        float damageMultiplier = 1;
+        double damageMultiplier = 1;
         int playerWin = 0;
         while (battleContinue) {
             Helpers.typewrite("Your HP: " + player.getHP() + " K4ny3-B0t HP: " +  KanyeBot.getHP() + "\n1: Attack\n2: Item\n3: Action", battle);
@@ -45,6 +45,8 @@ public class FinalBattleScene extends Scene{
                     case 2 -> {Helpers.typewrite("You open your backpack and find a bagel from your local K-Mart. You eat it in a single bite, healing " + playerDamageDealt + ".", reg); player.heal(playerDamageDealt); reset = false;}
 
                     case 3 -> {damageMultiplier *= 1.2; Helpers.typewrite("You pull out a boombox and play 2000s white girl music. Your attack is boosted by 20%.", reg); reset = false;}
+
+                    case 9 -> {saveManager.saveGame(gameManager.getCurrentSceneID()); break;}
 
                     default -> {System.out.println("Please enter a valid answer."); input.reset();}
                 }

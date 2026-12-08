@@ -3,7 +3,7 @@ package Scenes;
 import Characters.Player;
 import Utils.*;
 /**
- * The McDonalds scene.
+ * The White Castle scene.
  */
 public class WhiteCastleScene extends Scene {
 

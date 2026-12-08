@@ -61,15 +61,18 @@ public class Hoshpital extends Scene{
         Helpers.typewrite("After her, another man walks into the hospital. His eyes are rolled back, and he's bleeding from the head, so you can assume he's unconscious. Except, he's walking perfectly fine. Also, he's bald.", reg);
         Helpers.typewrite("Bleeding Bald Man: \"Hey. I'm perfectly fine. Just want to check the place out.\"", dialogue);
         Helpers.typewrite("You look behind the desk and see a bandaid and… nothing else. Do you put the bandaid on his head? (1: Bandaid | 2: Let him be)", reg);
-        switch (Helpers.tryChoice(input)) {
-            case 1 -> {Helpers.typewrite("You place the bandaid on his head. He touches it, then shrugs", reg); Helpers.typewrite("Bleeding Bald Man: \"Thanks for the bandaid, I guess.\"", dialogue); Helpers.typewrite("He walks out the building.", reg);}
+        while (reset) {
+            switch (Helpers.tryChoice(input)) {
+                case 1 -> {Helpers.typewrite("You place the bandaid on his head. He touches it, then shrugs", reg); Helpers.typewrite("Bleeding Bald Man: \"Thanks for the bandaid, I guess.\"", dialogue); Helpers.typewrite("He walks out the building.", reg); reset = false;}
 
-            case 2 -> {player.takeDamage(10); Helpers.typewrite("You do nothing. You enter a tense staring contest with him. He wins, so you take 10 damage, leaving you with " + player.getHP() + " HP. He laughs at you as he leaves", reg);}
+                case 2 -> {player.takeDamage(10); Helpers.typewrite("You do nothing. You enter a tense staring contest with him. He wins, so you take 10 damage, leaving you with " + player.getHP() + " HP. He laughs at you as he leaves", reg); reset = false;}
 
-            case 9 -> {reset = false; saveManager.saveGame(gameManager.getCurrentSceneID());}
+                case 9 -> {reset = false; saveManager.saveGame(gameManager.getCurrentSceneID());}
 
-            default -> {System.out.println("Please enter a valid answer."); input.reset();}
+                default -> {System.out.println("Please enter a valid answer."); input.reset();}
         }
+        }
+        
         Helpers.typewrite("No more customers come in after him, so you pull out your phone. For some reason, every single app on your phone is the White Castle app. You decide to open one in hopes of it being anything but White Castle.", reg);
         gameManager.setCurrentSceneID(7);
         gameManager.displayScene();
