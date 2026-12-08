@@ -31,6 +31,8 @@ public class GameManager {
         scenes.add(new McDonalds());
         scenes.add(new Hoshpital());
         scenes.add(new WhiteCastleScene());
+        scenes.add(new ChessScene());
+        scenes.add(new FinalBattleScene());
     }
 
     /**
