@@ -29,7 +29,7 @@ public class Hoshpital extends Scene{
         Helpers.typewrite("A man with a fish stapled to the side of his face walks in.", reg);
         Helpers.typewrite("Fish-Face: \"Hey, I have a major headache. You think I should take anything?\"", dialogue);
         Helpers.typewrite("You stare at the fish for a while before looking behind the desk. You have a staple remover and an ibuprofen bottle. Which do you give him? (1: Staple Remover | 2: Ibuprofen)", reg);
-        Scanner input = new Scanner(System.in);
+        Scanner input = gameManager.getInput();
         boolean reset = true;
         while (reset) { 
             switch (Helpers.tryChoice(input)) {

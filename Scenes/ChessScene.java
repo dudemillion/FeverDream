@@ -20,16 +20,20 @@ public class ChessScene extends Scene{
     public void playScene(GameManager gameManager, SaveManager saveManager, Player player) {
         int reg = 50;
         Helpers.typewrite(super.getDescription(), reg);
-        Scanner input = new Scanner(System.in);
-        switch (Helpers.tryChoice(input)) {
-            case 1 -> {player.takeDamage(20); Helpers.typewrite("You checkmate him and he collapses to the ground dejectedly. He sulks away as confetti rains down onto you. However, because it’s paper confetti, the paper cuts you all over your body. You take 20 damage and now have " + player.getHP() + " HP.", reg);}
+        Scanner input = gameManager.getInput();
+        boolean reset = true;
+        while (reset) {
+            switch (Helpers.tryChoice(input)) {
+                case 1 -> {player.takeDamage(20); Helpers.typewrite("You checkmate him and he collapses to the ground dejectedly. He sulks away as confetti rains down onto you. However, because it’s paper confetti, the paper cuts you all over your body. You take 20 damage and now have " + player.getHP() + " HP.", reg); reset = false;}
 
-            case 2 -> Helpers.typewrite("Your opponent stares at the board then laughs. You have just fallen for his trap piece! You watch as your king is taken by the bishop on D10. You walk away dejected, but as you turn around to watch the confetti, you see your opponent getting cut by the paper. Maybe you made the right move.", reg);
+                case 2 -> {Helpers.typewrite("Your opponent stares at the board then laughs. You have just fallen for his trap piece! You watch as your king is taken by the bishop on D10. You walk away dejected, but as you turn around to watch the confetti, you see your opponent getting cut by the paper. Maybe you made the right move.", reg); reset = false;}
 
-            case 3 -> Helpers.typewrite("Your opponent laughs as you make your move. You are ridiculed as a coward for doing such a move. You managed to grasp defeat from the jaws of victory. As you sulk away, you turn around to see paper confetti fall from the ceiling. You watch as it falls onto your opponent. The confetti starts cutting him, though, so maybe losing was the right choice.", reg);
+                case 3 -> {Helpers.typewrite("Your opponent laughs as you make your move. You are ridiculed as a coward for doing such a move. You managed to grasp defeat from the jaws of victory. As you sulk away, you turn around to see paper confetti fall from the ceiling. You watch as it falls onto your opponent. The confetti starts cutting him, though, so maybe losing was the right choice.", reg); reset = false;}
 
-            default -> {System.out.println("Please enter a valid answer."); input.reset();}
+                default -> {System.out.println("Please enter a valid answer."); input.reset();}
+            }
         }
+        
         gameManager.setCurrentSceneID(9);
         gameManager.displayScene();
     }

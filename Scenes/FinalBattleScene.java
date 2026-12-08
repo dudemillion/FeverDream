@@ -24,15 +24,15 @@ public class FinalBattleScene extends Scene{
         int dialogue = 70;
         int battle = 20;
         Helpers.typewrite(super.getDescription(), reg);
-        Helpers.typewrite("Kanye East: \"You've beaten everyone. The paper. The chess opponent. The white castle customer. But they aren't done. You're not done. This may be your fever dream…", dialogue);
+        Helpers.typewrite("Kanye East: \"You've beaten everyone. The paper. The chess opponent. The white castle customer. But they aren't done. You're not done. This may be your fever dream…\"", dialogue);
         Helpers.typewrite("Behind Kanye East, your grandma, your chess opponent, the white castle customer, and fish-face all step out.", reg);
         Helpers.typewrite("Kanye East: \"...but this isn't your reality. Fever Team, assemble!\"", dialogue);
         Helpers.typewrite("You watch as they all conjoin limbs before a giant robot falls from the heavens. It has Kanye East's face, the chess opponent's left arm, your grandma's right arm, the White Castle customer's left leg, and fish-face's right leg. This is it. The final battle. Give it your all.", reg);
         Helpers.typewrite("BATTLE START", 100);
-        Scanner input = new Scanner(System.in);
+        Scanner input = gameManager.getInput();
         boolean battleContinue = true;
         int playerDamageDealt;
-        int damageMultiplier = 1;
+        float damageMultiplier = 1;
         int playerWin = 0;
         while (battleContinue) {
             Helpers.typewrite("Your HP: " + player.getHP() + " K4ny3-B0t HP: " +  KanyeBot.getHP() + "\n1: Attack\n2: Item\n3: Action", battle);
