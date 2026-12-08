@@ -23,6 +23,7 @@ public class GameManager {
         scenes.add(new HomeDepotSceneTwo());
         scenes.add(new EndCreditScene());
         scenes.add(new McDonalds());
+        scenes.add(new Hoshpital());
     }
 
     public int getCurrentSceneID() {

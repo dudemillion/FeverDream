@@ -26,7 +26,7 @@ public class McDonalds extends Scene {
         Helpers.typewrite("You hand it to your grandma. She takes out the nugget box and opens it, and something about that extra .14159265 nugget calls to you. So you eat the whole meal while she is actively unboxing it.", reg);
         Helpers.typewrite("Grandma: \"You ate it! You rat! You mutt! You scoundrel!\"", dialogue);
         Helpers.typewrite("Grandma hits you on the side of the head with the cardboard box leftover from the nuggets. Somehow, despite the box being cardboard, it knocks you out.", reg);
-        gameManager.setCurrentSceneID(10);
+        gameManager.setCurrentSceneID(6);
         gameManager.displayScene();
     }
 

@@ -1,7 +1,7 @@
 package Scenes;
 
-import Utils.*;
 import Characters.Player;
+import Utils.*;
 import java.util.Scanner;
 
 public class Hoshpital extends Scene{
@@ -20,5 +20,17 @@ public class Hoshpital extends Scene{
         Helpers.typewrite("Fish-Face: \"Hey, I have a major headache. You think I should take anything?\"", dialogue);
         Helpers.typewrite("You stare at the fish for a while before looking behind the desk. You have a staple remover and an ibuprofen bottle. Which do you give him? (1: Staple Remover | 2: Ibuprofen)", reg);
         Scanner input = new Scanner(System.in);
+        boolean reset = true;
+        while (reset) { 
+            switch (Helpers.tryChoice(input)) {
+                case 1 -> {Helpers.typewrite("You take the staple remover and reach up to the fish. You remove the staple, and the fish falls to the ground. The man stares at the fish and frowns. He leaves the hospital depressed. You saved him, but at what cost?", reg); reset = false;}
+                
+                case 2 -> {player.takeDamage(10); Helpers.typewrite("He smiles as you hand him the ibuprofen. He takes a pill and instantly drops dead. You should've known the fish was allergic to ibuprofen. Due to guilt, you take 10 damage. You now have " + player.getHP() + " HP. A broom comes by and sweeps the body away", reg); reset = false;}
+
+                case 9 -> {reset = false; saveManager.saveGame(gameManager.getCurrentSceneID());}
+
+                default -> {System.out.println("Please enter a valid answer."); input.reset();}
+            }
+        }
     }
 }
