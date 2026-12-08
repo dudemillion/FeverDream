@@ -4,12 +4,22 @@ import Characters.Player;
 import Utils.*;
 import java.util.Scanner;
 
+/**
+ * First home depot scene. ID 3.
+ */
 public class HomeDepotIntroScene extends Scene {
 
+    /**
+     * Sets the initial description of the scene.
+     */
     public HomeDepotIntroScene() {
         super("Looking around, you recognize the place you have entered. From the towering aisles to the looming orange signs hanging from the rafters, this place could only be one dreadful superstore. Home Depot.", 3);
     }
 
+    /**    (non-Javadoc)
+     * Plays the scene.
+     * @see Utils.Scene#playScene(Utils.GameManager, Utils.SaveManager, Characters.Player)
+     */
     @Override
     public void playScene(GameManager gameManager, SaveManager saveManager, Player player) {
         int reg = 50;

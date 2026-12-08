@@ -4,12 +4,21 @@ import Characters.Player;
 import Utils.*;
 import java.util.Scanner;
 
+/**
+ * The second home depot scene.
+ */
 public class HomeDepotSceneTwo extends Scene {
-    
+    /**
+     * Sets the initial description of the scene.
+     */
     public HomeDepotSceneTwo() {
         super("Having no choice but to do as Kanye says, you venture on into the aisles of the Home Depot. You look down the aisles, yet every item is everything but paper. Cherrywood firewood, wood shavings bagged like potato chips, a 0.00001 volt lightbulb, a fishing pole shaped like the fibonacci sequence. Finally, you find it. The perfect paper. But standing in front of it is Kanye... but not quite Kanye...", 4);
     }
 
+    /**    (non-Javadoc)
+     * Plays the scene.
+     * @see Utils.Scene#playScene(Utils.GameManager, Utils.SaveManager, Characters.Player)
+     */
     @Override 
     public void playScene(GameManager gameManager, SaveManager saveManager, Player player) {
         int reg = 50;

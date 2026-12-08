@@ -4,12 +4,22 @@ import Characters.Player;
 import Utils.*;
 import java.util.Scanner;
 
+/**
+ * The first scene of the game after the menu.
+ */
 public class IntroScene extends Scene{
     
+    /**
+     * Sets the initial description of the scene.
+     */
     public IntroScene(){
         super("It was a dark night, not a star to be seen in the night sky. After a long day of school, you decided it was time to sleep. After all, you had school tomorrow.\nYou slowly drifted off to a restless slumber, as your dreams came to you face-to-face…", 0);
     }
 
+    /**    (non-Javadoc)
+     * Plays the scene.
+     * @see Utils.Scene#playScene(Utils.GameManager, Utils.SaveManager, Characters.Player)
+     */
     @Override
     public void playScene(GameManager gameManager, SaveManager saveManager, Player player){
         int reg = 50;
