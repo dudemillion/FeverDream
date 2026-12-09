@@ -14,6 +14,10 @@ public class WhiteCastleScene extends Scene {
         super("You suddenly find yourself in a White Castle behind the counter. Your clothes have also magically become the White Castle work uniform. It is, however, a size too large for you, so you look a little stupid. In front of you, an old man impatiently waits for you.", 7);
     }
 
+    /**    (non-Javadoc)
+     * Plays the scene.
+     * @see Utils.Scene#playScene(Utils.GameManager, Utils.SaveManager, Characters.Player)
+     */
     @Override
     public void playScene(GameManager gameManager, SaveManager saveManager, Player player) {
         int dialogue = 70;

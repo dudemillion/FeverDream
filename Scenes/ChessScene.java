@@ -16,6 +16,10 @@ public class ChessScene extends Scene{
         super("You wake up in an auditorium. In front of you lies a chess board. You presumably are winning because you're no loser. Right? The current set up is: Black King H8, White King H6, Black Queen C7, White Queen E7. White to move. What's your move? (1: Qf8# | 2: Qxc7 | 3: Knock your own king off the board)", 8);
     }
 
+    /**    (non-Javadoc)
+     * Plays the scene.
+     * @see Utils.Scene#playScene(Utils.GameManager, Utils.SaveManager, Characters.Player)
+     */
     @Override
     public void playScene(GameManager gameManager, SaveManager saveManager, Player player) {
         int reg = 50;

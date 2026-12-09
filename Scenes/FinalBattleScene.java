@@ -17,6 +17,10 @@ public class FinalBattleScene extends Scene{
         super("You eventually walk out of the auditorium, and find yourself in front of a city limits sign that says \"Wyoming, Michigan\". Waiting on the other side of the sign is Kanye East", 9);
     }
 
+    /**    (non-Javadoc)
+     * Plays the scene.
+     * @see Utils.Scene#playScene(Utils.GameManager, Utils.SaveManager, Characters.Player)
+     */
     @Override
     public void playScene(GameManager gameManager, SaveManager saveManager, Player player) {
         Boss KanyeBot = new Boss(500);
